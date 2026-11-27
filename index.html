@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Polícia vs. Ladrão - Multiplayer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="lobby" class="tela">
+    <h1>Polícia vs. Ladrão</h1>
+    <p class="subtitulo">Escolha seu personagem e entre na arena!</p>
+
+    <section id="selecao-personagens" class="grade-personagens" aria-label="Escolha de personagem"></section>
+    <p id="nome-escolhido" class="nome-escolhido"></p>
+
+    <div class="acoes-lobby">
+      <button id="btn-vs-bot" type="button" class="btn primario">1 vs. Computador</button>
+
+      <div class="box-online">
+        <button id="btn-criar-sala-online" type="button" class="btn secundario">
+          Criar Sala e Gerar Código
+        </button>
+
+        <div id="box-codigo-gerado" class="codigo-gerado oculto">
+          <span id="codigo-sala-texto" class="codigo-badge">----</span>
+          <button id="btn-copiar-codigo" type="button" class="btn pequeno">Copiar</button>
+        </div>
+
+        <p id="status-host" class="status-rede"></p>
+
+        <div class="entrar-sala-linha">
+          <input
+            id="input-codigo-sala"
+            type="text"
+            maxlength="8"
+            placeholder="Código do amigo (ex: PL-4829)"
+            autocomplete="off"
+          />
+          <button id="btn-entrar-sala" type="button" class="btn primario">Entrar na Sala</button>
+        </div>
+
+        <p id="status-cliente" class="status-rede"></p>
+      </div>
+    </div>
+
+    <p class="dica">
+      Controles no PC: WASD ou Setas para andar • Espaço solta bomba • E usa luva • Esc volta ao menu.
+    </p>
+  </main>
+
+  <section id="tela-jogo" class="tela oculto">
+    <header class="hud">
+      <div id="info-jogador"></div>
+      <div id="info-placar"></div>
+    </header>
+    <canvas id="game-canvas" width="600" height="520"></canvas>
+
+    <div id="controles-mobile" class="controles-mobile" aria-label="Controles de toque">
+      <div class="dpad">
+        <button type="button" class="btn-controle dpad-cima" data-dir="up" aria-label="Cima">▲</button>
+        <button type="button" class="btn-controle dpad-esq" data-dir="left" aria-label="Esquerda">◀</button>
+        <button type="button" class="btn-controle dpad-dir" data-dir="right" aria-label="Direita">▶</button>
+        <button type="button" class="btn-controle dpad-baixo" data-dir="down" aria-label="Baixo">▼</button>
+      </div>
+
+      <div class="botoes-acao-mobile">
+        <button id="btn-mobile-bomba" type="button" class="btn-acao acao-bomba">Bomba</button>
+        <div class="linha-secundaria-mobile">
+          <button id="btn-mobile-murro" type="button" class="btn-acao acao-extra">Murro (E)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
